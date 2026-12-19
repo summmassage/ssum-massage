@@ -20,24 +20,44 @@ import { SITE_URL, OG_IMAGE_PATH } from "@/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-    return REGIONS.map((r) => ({ region: r.slug }));
+    return REGIONS.map((r) => ({
+        region: r.slug
+    }));
 }
 
-type Props = { params: Promise<{ region: string }> };
+type Props = {
+    params: Promise<{ region: string }>;
+};
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+    params,
+}: Props): Promise<Metadata> {
     const { region: slug } = await params;
     const region = getRegionBySlug(slug);
+
     if (!region) return {};
 
-    const title = `${region.shortName}출장마사지 ${region.shortName}출장안마 24시간 30분 도착 후불`;
-    const description = `${region.name} 전 지역 30분 내 도착하는 출장마사지, 출장안마. 365일 24시간 영업, 100% 후불제. 현금, 계좌, 카드 결제 가능. 검증된 전문 관리사가 프라이빗 홈케어를 선사합니다.`;
+    const title =
+        `${region.shortName} 출장마사지 | 방문 서비스 및 요금 안내 - 썸마사지`;
+
+    const description =
+        `${region.name} 방문 마사지 서비스 안내. 타이, 아로마, 스웨디시 코스와 이용 요금을 확인하세요. 24시간 예약 상담 및 도착 후 결제.`;
+
     const url = `${SITE_URL}/${region.slug}`;
+
+    const isProduction =
+        process.env.VERCEL_ENV === "production";
 
     return {
         title,
         description,
-        alternates: { canonical: url },
+        alternates: {
+            canonical: url,
+        },
+        robots: {
+            index: isProduction,
+            follow: isProduction,
+        },
         openGraph: {
             type: "website",
             url,
@@ -49,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
                     url: OG_IMAGE_PATH,
                     width: 1384,
                     height: 726,
-                    alt: `${region.name} 썸출장마사지 24시 후불제 출장마사지`,
+                    alt: `${region.name} 썸마사지 방문 서비스`,
                 },
             ],
             locale: "ko_KR",
@@ -57,46 +77,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-export default async function RegionPage({ params }: Props) {
+export default async function RegionPage({
+    params,
+}: Props) {
     const { region: slug } = await params;
     const region = getRegionBySlug(slug);
-    if (!region) notFound();
 
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "HealthAndBeautyBusiness",
-        name: `썸출장마사지 ${region.name}`,
-        alternateName: [
-            `${region.shortName}출장마사지`,
-            `${region.shortName}출장안마`,
-        ],
-        image: `${SITE_URL}${OG_IMAGE_PATH}`,
-        url: `${SITE_URL}/${region.slug}`,
-        priceRange: "₩70,000-₩200,000",
-        areaServed: { "@type": "AdministrativeArea", name: region.name },
-        openingHoursSpecification: {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday",
-            ],
-            opens: "00:00",
-            closes: "23:59",
-        },
-        paymentAccepted: "현금, 계좌이체, 카드결제",
-    };
+    if (!region) notFound();
 
     return (
         <main className="min-h-screen bg-brand-black text-on-dark">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
             <Header />
             <IntroSection highlightWord={region.shortName} />
             <RegionHeroSection region={region} />
