@@ -44,7 +44,10 @@ export default function PhoneModal({
         if (e.target === dialogRef.current) onClose();
     }
 
+    const isTestNumber = number === "010-0000-0000";
+
     async function copyNumber() {
+        if (isTestNumber) return;
         try {
             await navigator.clipboard.writeText(number);
             setCopied(true);
@@ -92,7 +95,9 @@ export default function PhoneModal({
                     {title}
                 </h4>
                 <p className="text-brand-mute m-0 mb-6" style={{ fontSize: 14 }}>
-                    아래 번호로 연락 주세요. 한 분 한 분 스타일 미팅 후 배정해드립니다.
+                    {isTestNumber
+                        ? "테스트 환경입니다. 실제 상담 전화번호가 아닙니다."
+                        : "아래 번호로 연락 주세요. 한 분 한 분 스타일 미팅 후 배정해드립니다."}
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-[14px] bg-white/[0.06] border border-white/[0.12] px-4 py-4 sm:px-5 mb-5">
@@ -104,10 +109,11 @@ export default function PhoneModal({
                     </div>
                     <button
                         onClick={copyNumber}
+                        disabled={isTestNumber}
                         className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold bg-gold text-brand-black hover:bg-gold-600 transition shrink-0"
                     >
                         <Copy className="h-3.5 w-3.5" />
-                        {copied ? "복사됨" : "복사"}
+                        {isTestNumber ? "테스트 번호" : copied ? "복사됨" : "복사"}
                     </button>
                 </div>
 
