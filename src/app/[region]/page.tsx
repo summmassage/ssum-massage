@@ -1,15 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Link from "next/link";
 import Footer from "@/component/footer";
 import Header from "@/component/header";
 import FloatingPhoneButton from "@/component/floatingPhoneButton";
 import IntroSection from "@/component/sections/introSection";
 import TherapistSection from "@/component/sections/therapistSection";
-import HighlightSection from "@/component/sections/highlightSection";
 import CourseSection from "@/component/sections/courseSection";
-import PromiseSection from "@/component/sections/promiseSection";
 import ContactInfoSection from "@/component/sections/contactInfoSection";
-import CautionSection from "@/component/sections/cautionSection";
 import FaqSection from "@/component/sections/faqSection";
 import RegionHeroSection from "@/component/sections/regionHeroSection";
 import RegionLinkSection from "@/component/sections/regionLinkSection";
@@ -196,21 +194,80 @@ export default async function RegionPage({
 
             <RegionLinkSection region={region} />
 
-            <HighlightSection />
-
-            <TherapistSection />
-
             <RegionReviewSection region={region} />
 
             <CourseSection />
 
             <ContactInfoSection />
 
-            <PromiseSection />
-
-            <CautionSection />
+            <TherapistSection />
 
             <FaqSection />
+
+            <section
+                id="regional-policy"
+                className="bg-brand-black py-16 sm:py-20 border-t border-white/10"
+            >
+                <div className="mx-auto max-w-5xl px-5 sm:px-8">
+
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-9">
+
+                        <p className="text-gold font-semibold tracking-widest text-sm mb-4">
+                            SSUM SERVICE POLICY
+                        </p>
+
+                        <h2 className="text-white font-extrabold text-2xl sm:text-3xl mb-5">
+                            썸마사지 운영 및 이용 안내
+                        </h2>
+
+                        <p className="text-brand-mute leading-relaxed mb-6">
+                            2016년부터 이어온 방문 마사지 운영 경험을
+                            바탕으로 서울, 경기, 인천 지역에서
+                            서비스를 제공합니다.
+                            예약금 없는 후불제와
+                            365일 24시간 상담을 운영합니다.
+                        </p>
+
+                        <p className="text-brand-mute leading-relaxed mb-6">
+                            남성 고객을 위한 방문 마사지 서비스이며,
+                            성적 서비스는 제공하지 않습니다.
+                            과도한 음주 상태나 관리사에 대한
+                            부적절한 행동이 발생할 경우
+                            서비스 이용이 제한될 수 있습니다.
+                        </p>
+
+                        <nav
+                            aria-label="썸마사지 상세 이용 안내"
+                            className="flex flex-wrap gap-3"
+                        >
+
+                            <Link
+                                href="/#promise"
+                                className="inline-flex items-center rounded-full border border-gold/30 px-5 py-3 text-gold text-sm font-semibold hover:bg-white/10 transition-colors"
+                            >
+                                업체 소개 및 운영 경력
+                            </Link>
+
+                            <Link
+                                href="/#caution"
+                                className="inline-flex items-center rounded-full border border-white/20 px-5 py-3 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                            >
+                                상세 이용 주의사항
+                            </Link>
+
+                            <Link
+                                href="/"
+                                className="inline-flex items-center rounded-full border border-white/20 px-5 py-3 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                            >
+                                썸마사지 공식 홈페이지
+                            </Link>
+
+                        </nav>
+
+                    </div>
+
+                </div>
+            </section>
 
             <Footer />
 
