@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { Poppins } from "next/font/google";
 import {
     SITE_URL,
@@ -10,21 +10,6 @@ import {
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
-const pretendard = localFont({
-    variable: "--font-pretendard",
-    display: "swap",
-    src: [
-        { path: "../../public/font/Pretendard-Thin.woff2", weight: "100", style: "normal" },
-        { path: "../../public/font/Pretendard-ExtraLight.woff2", weight: "200", style: "normal" },
-        { path: "../../public/font/Pretendard-Light.woff2", weight: "300", style: "normal" },
-        { path: "../../public/font/Pretendard-Regular.woff2", weight: "400", style: "normal" },
-        { path: "../../public/font/Pretendard-Medium.woff2", weight: "500", style: "normal" },
-        { path: "../../public/font/Pretendard-SemiBold.woff2", weight: "600", style: "normal" },
-        { path: "../../public/font/Pretendard-Bold.woff2", weight: "700", style: "normal" },
-        { path: "../../public/font/Pretendard-ExtraBold.woff2", weight: "800", style: "normal" },
-        { path: "../../public/font/Pretendard-Black.woff2", weight: "900", style: "normal" },
-    ],
-});
 
 const poppins = Poppins({
     variable: "--font-poppins",
@@ -70,7 +55,7 @@ export default function RootLayout({
     return (
         <html
             lang="ko"
-            className={`${pretendard.variable} ${poppins.variable}`}
+            className={poppins.variable}
         >
             <body className="antialiased">
                 {children}

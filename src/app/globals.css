@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* Pretendard + Poppins are loaded via next/font in app/layout.tsx,
-   exposed as the CSS variables consumed below. */
+/* Pretendard Variable dynamic subset and Poppins */
 
 :root {
+  --font-pretendard: "Pretendard Variable";
   /* ---------------- Brand color core (design system) ---------------- */
   --brand-black:        #000000;
   --brand-ink:          #111111;
