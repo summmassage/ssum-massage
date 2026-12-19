@@ -21,7 +21,8 @@ export default function IntroSection({
                     src="/image/massage_profile.png"
                     alt=""
                     fill
-                    priority
+                    loading="eager"
+                    fetchPriority="high"
                     sizes="100vw"
                     className="object-cover object-[70%_center]"
                 />
