@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
-import { getPhoneSettings } from "@/lib/api";
 import { PhoneSettings } from "@/data/type";
 import PhoneModal from "@/component/phoneModal";
 
@@ -15,6 +14,9 @@ export default function PhoneCallButton() {
     useEffect(() => {
         (async () => {
             try {
+                if (window.location.hostname !== "ssum-massage.com") return;
+
+                const { getPhoneSettings } = await import("@/lib/api");
                 const settings = await getPhoneSettings();
                 setPhones(settings);
             } catch (e) {
